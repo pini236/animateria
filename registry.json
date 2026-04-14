@@ -1,1 +1,124 @@
-[]
+[
+  {
+    "slug": "aurora-badge",
+    "name": "Aurora Badge",
+    "category": "ui",
+    "tags": [
+      "badge",
+      "aurora",
+      "gradient",
+      "hue-rotate",
+      "css"
+    ],
+    "description": "Pill badge with a slowly cycling aurora color animation"
+  },
+  {
+    "slug": "blob-morph",
+    "name": "Blob Morph",
+    "category": "animation",
+    "tags": [
+      "organic",
+      "loop",
+      "css",
+      "gradient"
+    ],
+    "description": "Smooth organic blob that morphs continuously between shapes"
+  },
+  {
+    "slug": "glassy-card",
+    "name": "Glassy Card",
+    "category": "ui",
+    "tags": [
+      "glassmorphism",
+      "backdrop-blur",
+      "card",
+      "css"
+    ],
+    "description": "Frosted glass card with subtle border and backdrop blur"
+  },
+  {
+    "slug": "glow-pulse",
+    "name": "Glow Pulse",
+    "category": "animation",
+    "tags": [
+      "glow",
+      "pulse",
+      "loop",
+      "css"
+    ],
+    "description": "Element that pulses with an expanding glow on repeat"
+  },
+  {
+    "slug": "magnetic-button",
+    "name": "Magnetic Button",
+    "category": "animation",
+    "tags": [
+      "interactive",
+      "mouse",
+      "button",
+      "js"
+    ],
+    "description": "Button that is magnetically attracted to the cursor on hover"
+  },
+  {
+    "slug": "noise-gradient",
+    "name": "Noise Gradient",
+    "category": "effect",
+    "tags": [
+      "gradient",
+      "animated",
+      "color",
+      "css"
+    ],
+    "description": "Slowly shifting multi-color gradient that loops smoothly"
+  },
+  {
+    "slug": "particle-field",
+    "name": "Particle Field",
+    "category": "effect",
+    "tags": [
+      "canvas",
+      "particles",
+      "interactive",
+      "mouse"
+    ],
+    "description": "Floating particles that react and connect to mouse position"
+  },
+  {
+    "slug": "shimmer-button",
+    "name": "Shimmer Button",
+    "category": "ui",
+    "tags": [
+      "button",
+      "shimmer",
+      "gradient",
+      "css",
+      "loop"
+    ],
+    "description": "Button with a continuous light sweep shimmer animation"
+  },
+  {
+    "slug": "spotlight",
+    "name": "Spotlight",
+    "category": "effect",
+    "tags": [
+      "mouse",
+      "interactive",
+      "glow",
+      "overlay"
+    ],
+    "description": "Radial spotlight that follows the cursor over a dark surface"
+  },
+  {
+    "slug": "text-reveal",
+    "name": "Text Reveal",
+    "category": "animation",
+    "tags": [
+      "text",
+      "reveal",
+      "stagger",
+      "css"
+    ],
+    "description": "Characters slide up and fade in with a staggered delay"
+  }
+]
