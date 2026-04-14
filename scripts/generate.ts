@@ -22,9 +22,9 @@ export function generate(rootDir: string): void {
     const source = readFileSync(metaPath, 'utf-8')
     // Strip TypeScript-specific syntax then eval the object literal
     const stripped = source
-      .replace(/export\s+const\s+meta\s*=\s*/, '')
+      .replace(/export\s+const\s+meta\s*:\s*[\w<>, |]+\s*=\s*/, '') // strip `export const meta: SomeType =`
+      .replace(/export\s+const\s+meta\s*=\s*/, '')                   // strip `export const meta =`
       .replace(/as\s+const/g, '')
-      .replace(/:\s*['"]?[\w|'"[\] ]+['"]?/g, '')  // strip type annotations
       .replace(/;?\s*$/, '')
       .trim()
     // eslint-disable-next-line no-eval
