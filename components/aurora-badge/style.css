@@ -1,0 +1,20 @@
+@keyframes aurora-cycle {
+  0%, 100% { filter: hue-rotate(0deg) saturate(1.2); }
+  33% { filter: hue-rotate(40deg) saturate(1.5); }
+  66% { filter: hue-rotate(-20deg) saturate(1.1); }
+}
+
+.aurora-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #43e97b);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  animation: aurora-cycle var(--aurora-speed, 5s) ease-in-out infinite;
+  box-shadow: 0 2px 12px rgba(102, 126, 234, 0.4);
+}
