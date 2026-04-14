@@ -1,0 +1,18 @@
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.noise-gradient {
+  background: linear-gradient(
+    -45deg,
+    var(--ng-c1, #ee7752),
+    var(--ng-c2, #e73c7e),
+    var(--ng-c3, #23a6d5),
+    var(--ng-c4, #23d5ab)
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift var(--ng-speed, 8s) ease infinite;
+  border-radius: 16px;
+}
