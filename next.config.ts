@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+// animateria/next.config.ts
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  outputFileTracingIncludes: {
+    '/*': ['./components/**/*.{tsx,css}'],
+  },
+}
 
-export default nextConfig;
+export default nextConfig
