@@ -1,0 +1,18 @@
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-color, #667eea),
+      0 0 40px color-mix(in srgb, var(--glow-color, #667eea) 40%, transparent);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 50px var(--glow-color, #667eea),
+      0 0 100px color-mix(in srgb, var(--glow-color, #667eea) 50%, transparent);
+    transform: scale(1.05);
+  }
+}
+
+.glow-pulse-el {
+  animation: glow-pulse var(--glow-speed, 2s) ease-in-out infinite;
+  border-radius: 50%;
+  background: var(--glow-color, #667eea);
+}
