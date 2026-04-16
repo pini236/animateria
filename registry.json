@@ -49,6 +49,21 @@
     "description": "Element that pulses with an expanding glow on repeat"
   },
   {
+    "slug": "keyboard-explode",
+    "name": "Keyboard Explode",
+    "category": "effect",
+    "tags": [
+      "scroll",
+      "canvas",
+      "sequence",
+      "product",
+      "kling",
+      "apple-style",
+      "3d"
+    ],
+    "description": "Scroll-driven product deconstruction — Kling AI video → 121 frames → canvas sequence with batch preload and phase overlays"
+  },
+  {
     "slug": "magnetic-button",
     "name": "Magnetic Button",
     "category": "animation",
@@ -83,6 +98,33 @@
       "mouse"
     ],
     "description": "Floating particles that react and connect to mouse position"
+  },
+  {
+    "slug": "scroll-cinema",
+    "name": "Scroll Cinema",
+    "category": "effect",
+    "tags": [
+      "scroll",
+      "video",
+      "background",
+      "cinematic",
+      "fullscreen"
+    ],
+    "description": "Full-page video background scrubbed by scroll with lerp-smoothed playback and glassmorphic content overlays."
+  },
+  {
+    "slug": "scroll-sequence",
+    "name": "Scroll Sequence",
+    "category": "effect",
+    "tags": [
+      "scroll",
+      "canvas",
+      "sequence",
+      "sticky",
+      "apple-style",
+      "interactive"
+    ],
+    "description": "Apple-style scroll-driven image sequence — canvas rendering, batch preload, passive scroll + rAF loop, phase overlays"
   },
   {
     "slug": "shimmer-button",

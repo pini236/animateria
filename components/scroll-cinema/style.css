@@ -1,0 +1,303 @@
+/* ── Gallery preview ── */
+
+.sc-preview {
+  position: relative;
+  width: min(700px, 100%);
+  height: min(420px, 50vw);
+  min-height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.sc-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sc-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  pointer-events: none;
+}
+
+.sc-preview-overlay h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.sc-preview-overlay p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.sc-open-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(12px);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.sc-open-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Modal ── */
+
+.sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+}
+
+.sc-modal-scroll {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sc-video-wrap {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sc-canvas {
+  display: block;
+}
+
+/* ── Loader ── */
+
+.sc-loader {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10003;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.4s;
+}
+
+.sc-loader.sc-loader-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-loader-track {
+  width: 160px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sc-loader-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  border-radius: 2px;
+  transition: width 0.15s linear;
+}
+
+.sc-loader-text {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  font-weight: 500;
+}
+
+.sc-video-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--dim, 0));
+  transition: background 0.1s linear;
+  pointer-events: none;
+}
+
+/* ── Content sections ── */
+
+.sc-content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sc-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(24px, 6vw, 120px);
+  pointer-events: none;
+}
+
+.sc-section:first-child {
+  min-height: 60vh;
+}
+
+.sc-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px 48px;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.sc-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sc-section:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.sc-card .sc-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+
+.sc-card h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.sc-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* ── Progress bar ── */
+
+.sc-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  z-index: 10001;
+  width: 0%;
+  transition: none;
+}
+
+/* ── Close button ── */
+
+.sc-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10002;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.sc-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Scroll hint ── */
+
+.sc-hint {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.sc-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-hint span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.sc-hint-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(45deg);
+  animation: sc-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes sc-bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}

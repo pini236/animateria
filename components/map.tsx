@@ -5,9 +5,12 @@ import { AuroraBadge } from './aurora-badge'
 import { BlobMorph } from './blob-morph'
 import { GlassyCard } from './glassy-card'
 import { GlowPulse } from './glow-pulse'
+import { KeyboardExplode } from './keyboard-explode'
 import { MagneticButton } from './magnetic-button'
 import { NoiseGradient } from './noise-gradient'
 import { ParticleField } from './particle-field'
+import { ScrollCinema } from './scroll-cinema'
+import { ScrollSequence } from './scroll-sequence'
 import { ShimmerButton } from './shimmer-button'
 import { Spotlight } from './spotlight'
 import { TextReveal } from './text-reveal'
@@ -17,9 +20,12 @@ export const componentMap: Record<string, React.ComponentType<Record<string, unk
   'blob-morph': BlobMorph,
   'glassy-card': GlassyCard,
   'glow-pulse': GlowPulse,
+  'keyboard-explode': KeyboardExplode,
   'magnetic-button': MagneticButton,
   'noise-gradient': NoiseGradient,
   'particle-field': ParticleField,
+  'scroll-cinema': ScrollCinema,
+  'scroll-sequence': ScrollSequence,
   'shimmer-button': ShimmerButton,
   'spotlight': Spotlight,
   'text-reveal': TextReveal,
