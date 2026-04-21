@@ -1,0 +1,132 @@
+/* scroll-sequence: Apple-style scroll-driven canvas sequence */
+
+.ss-outer {
+  position: relative;
+  width: 100%;
+}
+
+/* Chromatic progress bar at top */
+.ss-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #f093fb, #43e97b);
+  transform-origin: left;
+  z-index: 100;
+  transition: transform 0.05s linear;
+  backdrop-filter: blur(2px);
+}
+
+/* Tall scroll container — creates scroll distance */
+.ss-scroll-container {
+  width: 100%;
+  /* height set inline via --ss-height */
+}
+
+/* Sticky wrapper — stays in place while user scrolls */
+.ss-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Canvas with soft radial mask */
+.ss-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Soft-edge mask so canvas floats into background */
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  will-change: transform;
+}
+
+/* Loading overlay */
+.ss-loader {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-primary, #080810);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 10;
+  transition: opacity 0.4s ease;
+}
+
+.ss-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ss-loader-bar-track {
+  width: 200px;
+  height: 2px;
+  background: #1e1e30;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ss-loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+
+.ss-loader-text {
+  font-size: 11px;
+  color: var(--text-muted, #444);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Phase overlay cards */
+.ss-phases {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ss-phase {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ss-phase.visible {
+  opacity: 1;
+}
+
+.ss-phase-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent, #667eea);
+  margin-bottom: 6px;
+}
+
+.ss-phase-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary, #eee);
+  line-height: 1.2;
+}
+
+.ss-phase-sub {
+  font-size: 13px;
+  color: var(--text-secondary, #888);
+  margin-top: 6px;
+}

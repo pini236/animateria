@@ -10,14 +10,13 @@
   --text-primary: #eeeeee;
   --text-secondary: #888888;
   --text-muted: #444444;
+  --sidebar-width: 220px;
+  --mobile-header-h: 52px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   height: 100%;
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -31,4 +30,305 @@ body {
   font-size: 12px;
   line-height: 1.7;
   overflow-x: auto;
+}
+
+/* ============================================================
+   Gallery Shell
+   ============================================================ */
+
+.gallery-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Mobile header — hidden on desktop */
+.gallery-mobile-header {
+  display: none;
+}
+
+/* Sidebar */
+.gallery-sidebar-wrap {
+  width: var(--sidebar-width);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Main */
+.gallery-main {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  height: 100vh; /* match shell height so children can use height: 100% */
+}
+
+/* ============================================================
+   Component Page
+   ============================================================ */
+
+.comp-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.comp-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12;
+  flex-shrink: 0;
+}
+
+.comp-header-text { flex: 1; min-width: 0; }
+
+.comp-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comp-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comp-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.comp-tag {
+  font-size: 10px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid #667eea33;
+}
+
+/* Mobile tab switcher — hidden on desktop */
+.comp-mobile-tabs { display: none; }
+
+.comp-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.comp-preview-wrap {
+  flex: 1;
+  display: flex;   /* PreviewPanel's inner div has flex:1 — needs a flex parent */
+  overflow: hidden;
+  min-width: 0;
+}
+
+.comp-code-wrap {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Hamburger icon
+   ============================================================ */
+
+.gallery-hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.ham-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+}
+
+.ham-icon span {
+  display: block;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+  transform-origin: center;
+}
+
+.ham-icon.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham-icon.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.ham-icon.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   Mobile breakpoint — ≤ 768px
+   ============================================================ */
+
+@media (max-width: 768px) {
+  /* Shell restructure */
+  .gallery-shell {
+    flex-direction: column;
+  }
+
+  /* Mobile header */
+  .gallery-mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--mobile-header-h);
+    padding: 0 16px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 200;
+    position: relative;
+  }
+
+  .gallery-mobile-logo {
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.3px;
+  }
+
+  .gallery-mobile-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  /* Sidebar becomes slide-in drawer */
+  .gallery-sidebar-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: min(var(--sidebar-width), 80vw);
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+  }
+
+  .gallery-sidebar-wrap.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Backdrop */
+  .gallery-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+    backdrop-filter: blur(2px);
+  }
+
+  /* Main fills remaining height */
+  .gallery-main {
+    flex: 1;
+    height: calc(100vh - var(--mobile-header-h));
+    overflow: hidden;
+  }
+
+  /* Component page — fills gallery-main which already has correct height */
+  .comp-page {
+    height: 100%;
+  }
+
+  .comp-header {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  /* Hide tags on mobile */
+  .comp-tags-desktop { display: none !important; }
+
+  /* Show mobile tabs */
+  .comp-mobile-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    background: var(--bg-secondary);
+  }
+
+  .comp-tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    margin-bottom: -1px;
+    transition: color 0.15s;
+  }
+
+  .comp-tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Content stacks — tabs control visibility */
+  .comp-content {
+    flex-direction: column;
+  }
+
+  .comp-preview-wrap,
+  .comp-code-wrap {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .mobile-hidden { display: none !important; }
+  .mobile-visible { display: flex !important; flex: 1; overflow: hidden; }
+
+  .comp-code-wrap.mobile-visible {
+    display: flex !important;
+    flex-direction: column;
+  }
+}
+
+/* ============================================================
+   Responsive canvas helpers (used by animation components)
+   ============================================================ */
+
+/* Scale canvas-based components to fit mobile screens */
+@media (max-width: 768px) {
+  canvas.particle-canvas,
+  canvas.ke-canvas {
+    max-width: 90vw !important;
+    height: auto !important;
+  }
+
+  /* Keyboard explode gallery card — full width on mobile */
+  .ke-modal-backdrop .ke-sticky {
+    height: 100svh;
+  }
 }

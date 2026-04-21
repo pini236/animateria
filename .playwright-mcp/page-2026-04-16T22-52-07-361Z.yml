@@ -1,0 +1,113 @@
+- generic [ref=e1]:
+  - generic [active]:
+    - generic [ref=e321]:
+      - generic [ref=e322]:
+        - generic [ref=e323]:
+          - navigation [ref=e324]:
+            - button "previous" [disabled] [ref=e325]:
+              - img "previous" [ref=e326]
+            - generic [ref=e328]:
+              - generic [ref=e329]: 1/
+              - text: "1"
+            - button "next" [disabled] [ref=e330]:
+              - img "next" [ref=e331]
+          - img
+        - generic [ref=e333]:
+          - link "Next.js 16.2.3 (stale) Turbopack" [ref=e334] [cursor=pointer]:
+            - /url: https://nextjs.org/docs/messages/version-staleness
+            - img [ref=e335]
+            - generic "There is a newer version (16.2.4) available, upgrade recommended!" [ref=e337]: Next.js 16.2.3 (stale)
+            - generic [ref=e338]: Turbopack
+          - img
+      - dialog "Runtime ReferenceError" [ref=e340]:
+        - generic [ref=e343]:
+          - generic [ref=e344]:
+            - generic [ref=e345]:
+              - generic [ref=e347]: Runtime ReferenceError
+              - generic [ref=e348]:
+                - button "Copy Error Info" [ref=e349] [cursor=pointer]:
+                  - img [ref=e350]
+                - button "No related documentation found" [disabled] [ref=e352]:
+                  - img [ref=e353]
+                - button "Attach Node.js inspector" [ref=e355] [cursor=pointer]:
+                  - img [ref=e356]
+            - generic [ref=e365]: drawnFrame is not defined
+          - generic [ref=e366]:
+            - generic [ref=e367]:
+              - paragraph [ref=e369]:
+                - img [ref=e371]
+                - generic [ref=e374]: components/scroll-cinema/index.tsx (103:5) @ CinemaModal.useCallback[resizeCanvas]
+                - button "Open in editor" [ref=e375] [cursor=pointer]:
+                  - img [ref=e377]
+              - generic [ref=e380]:
+                - generic [ref=e381]: "101 | canvas.style.width = `${w}px`"
+                - generic [ref=e382]: "102 | canvas.style.height = `${h}px`"
+                - generic [ref=e383]: "> 103 | drawnFrame.current = -1"
+                - generic [ref=e384]: "| ^"
+                - generic [ref=e385]: "104 | }, [])"
+                - generic [ref=e386]: 105 |
+                - generic [ref=e387]: "106 | useEffect(() => {"
+            - generic [ref=e388]:
+              - generic [ref=e389]:
+                - paragraph [ref=e390]:
+                  - text: Call Stack
+                  - generic [ref=e391]: "54"
+                - button "Show 48 ignore-listed frame(s)" [ref=e392] [cursor=pointer]:
+                  - text: Show 48 ignore-listed frame(s)
+                  - img [ref=e393]
+              - generic [ref=e395]:
+                - generic [ref=e396]:
+                  - text: CinemaModal.useCallback[resizeCanvas]
+                  - button "Open CinemaModal.useCallback[resizeCanvas] in editor" [ref=e397] [cursor=pointer]:
+                    - img [ref=e398]
+                - text: components/scroll-cinema/index.tsx (103:5)
+              - generic [ref=e400]:
+                - generic [ref=e401]:
+                  - text: CinemaModal.useEffect
+                  - button "Open CinemaModal.useEffect in editor" [ref=e402] [cursor=pointer]:
+                    - img [ref=e403]
+                - text: components/scroll-cinema/index.tsx (109:5)
+              - generic [ref=e405]:
+                - generic [ref=e406]:
+                  - text: ScrollCinema
+                  - button "Open ScrollCinema in editor" [ref=e407] [cursor=pointer]:
+                    - img [ref=e408]
+                - text: components/scroll-cinema/index.tsx (50:9)
+              - generic [ref=e410]:
+                - generic [ref=e411]:
+                  - text: PreviewPanel
+                  - button "Open PreviewPanel in editor" [ref=e412] [cursor=pointer]:
+                    - img [ref=e413]
+                - text: ui/PreviewPanel.tsx (58:9)
+              - generic [ref=e415]:
+                - generic [ref=e416]:
+                  - text: ComponentPageLayout
+                  - button "Open ComponentPageLayout in editor" [ref=e417] [cursor=pointer]:
+                    - img [ref=e418]
+                - text: ui/ComponentPageLayout.tsx (81:11)
+              - generic [ref=e420]:
+                - generic [ref=e421]:
+                  - text: ComponentPage
+                  - button "Open ComponentPage in editor" [ref=e422] [cursor=pointer]:
+                    - img [ref=e423]
+                - text: app/(gallery)/[slug]/page.tsx (48:5)
+        - generic [ref=e425]: "1"
+        - generic [ref=e426]: "2"
+    - generic [ref=e313] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e314]:
+        - img [ref=e315]
+      - generic [ref=e427]:
+        - button "Open issues overlay" [ref=e428]:
+          - generic [ref=e429]:
+            - generic [ref=e430]: "0"
+            - generic [ref=e431]: "1"
+          - generic [ref=e432]: Issue
+        - button "Collapse issues badge" [ref=e433]:
+          - img [ref=e434]
+  - generic [ref=e437]:
+    - img [ref=e438]
+    - heading "This page couldn’t load" [level=1] [ref=e440]
+    - paragraph [ref=e441]: Reload to try again, or go back.
+    - generic [ref=e442]:
+      - button "Reload" [ref=e444] [cursor=pointer]
+      - button "Back" [ref=e445] [cursor=pointer]

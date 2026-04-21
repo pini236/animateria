@@ -1,0 +1,7 @@
+[     167ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     183ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  453049ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  453144ms] InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image source is detached
+    at drawCover (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1209:21)
+    at tick (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1225:25)
+[  453108ms] [LOG] [Fast Refresh] done in 24ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431

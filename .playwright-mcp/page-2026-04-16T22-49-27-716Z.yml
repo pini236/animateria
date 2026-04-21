@@ -1,0 +1,305 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: animateria
+        - generic [ref=e6]: 13 components
+      - generic [ref=e8]:
+        - generic [ref=e9]: ⌕
+        - textbox "Search..." [ref=e10]
+      - navigation [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: Animations
+          - link "Blob Morph" [ref=e14] [cursor=pointer]:
+            - /url: /blob-morph
+          - link "Glow Pulse" [ref=e15] [cursor=pointer]:
+            - /url: /glow-pulse
+          - link "Magnetic Button" [ref=e16] [cursor=pointer]:
+            - /url: /magnetic-button
+          - link "Text Reveal" [ref=e17] [cursor=pointer]:
+            - /url: /text-reveal
+        - generic [ref=e18]:
+          - generic [ref=e19]: Effects
+          - link "Keyboard Explode" [ref=e20] [cursor=pointer]:
+            - /url: /keyboard-explode
+          - link "Noise Gradient" [ref=e21] [cursor=pointer]:
+            - /url: /noise-gradient
+          - link "Particle Field" [ref=e22] [cursor=pointer]:
+            - /url: /particle-field
+          - link "Scroll Cinema" [ref=e23] [cursor=pointer]:
+            - /url: /scroll-cinema
+          - link "Scroll Sequence" [ref=e24] [cursor=pointer]:
+            - /url: /scroll-sequence
+          - link "Spotlight" [ref=e25] [cursor=pointer]:
+            - /url: /spotlight
+        - generic [ref=e26]:
+          - generic [ref=e27]: UI Components
+          - link "Aurora Badge" [ref=e28] [cursor=pointer]:
+            - /url: /aurora-badge
+          - link "Glassy Card" [ref=e29] [cursor=pointer]:
+            - /url: /glassy-card
+          - link "Shimmer Button" [ref=e30] [cursor=pointer]:
+            - /url: /shimmer-button
+    - main [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]: Scroll Cinema
+            - generic [ref=e36]: Full-page video background scrubbed by scroll with lerp-smoothed playback and glassmorphic content overlays.
+          - generic [ref=e37]:
+            - generic [ref=e38]: effect
+            - generic [ref=e39]: scroll
+            - generic [ref=e40]: video
+            - generic [ref=e41]: background
+            - generic [ref=e42]: cinematic
+            - generic [ref=e43]: fullscreen
+        - generic [ref=e44]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: Live Preview
+            - generic [ref=e48]:
+              - generic:
+                - heading "Scroll Cinema" [level=3]
+                - paragraph: Scroll-driven video background
+              - button "⤢ Full experience" [ref=e50] [cursor=pointer]
+            - generic [ref=e51]:
+              - button "dark" [ref=e52] [cursor=pointer]
+              - button "light" [ref=e53] [cursor=pointer]
+              - button "transparent" [ref=e54] [cursor=pointer]
+          - generic [ref=e56]:
+            - generic [ref=e57]:
+              - button "React (TSX)" [ref=e58] [cursor=pointer]
+              - button "CSS" [ref=e59] [cursor=pointer]
+              - button "USAGE" [ref=e60] [cursor=pointer]
+            - code [ref=e63]:
+              - generic [ref=e64]: "'use client'"
+              - generic [ref=e65]: "import { useEffect, useRef, useState, useCallback } from 'react'"
+              - generic [ref=e66]: import './style.css'
+              - generic [ref=e67]: const VIDEO_SRC = '/videos/scroll-cinema.mp4'
+              - generic [ref=e68]: const FRAME_COUNT = 121
+              - generic [ref=e69]: const BATCH_SIZE = 20
+              - generic [ref=e70]: const LERP_FACTOR = 0.07
+              - generic [ref=e71]: const SCROLL_HEIGHT_VH = 8
+              - generic [ref=e72]: "function frameUrl(i: number) {"
+              - generic [ref=e73]: "return `/frames/scroll-cinema/frame_${String(i).padStart(4, '0')}.jpg`"
+              - generic [ref=e74]: "}"
+              - generic [ref=e75]: const SECTIONS = [
+              - generic [ref=e76]: "{ eyebrow: 'Chapter I', title: 'Into the unknown', body: 'Every great story starts with a single step into uncharted territory.' },"
+              - generic [ref=e77]: "{ eyebrow: 'Chapter II', title: 'The transformation', body: 'What was once familiar dissolves and reshapes into something extraordinary.' },"
+              - generic [ref=e78]: "{ eyebrow: 'Chapter III', title: 'A new perspective', body: 'From the other side, the world looks entirely different.' },"
+              - generic [ref=e79]: "{ eyebrow: 'Chapter IV', title: 'The return', body: 'We carry what we\\'ve learned back to where we began, forever changed.' },"
+              - generic [ref=e80]: "]"
+              - generic [ref=e81]: "interface ScrollCinemaProps {"
+              - generic [ref=e82]: "scrollMultiplier?: number"
+              - generic [ref=e83]: "}"
+              - generic [ref=e84]: "export function ScrollCinema({ scrollMultiplier = SCROLL_HEIGHT_VH }: ScrollCinemaProps) {"
+              - generic [ref=e85]: const [modalOpen, setModalOpen] = useState(false)
+              - generic [ref=e86]: return (
+              - generic [ref=e87]: <>
+              - generic [ref=e88]: <div className="sc-preview">
+              - generic [ref=e89]: <video
+              - generic [ref=e90]: "src={VIDEO_SRC}"
+              - generic [ref=e91]: muted
+              - generic [ref=e92]: autoPlay
+              - generic [ref=e93]: loop
+              - generic [ref=e94]: playsInline
+              - generic [ref=e95]: preload="auto"
+              - generic [ref=e96]: />
+              - generic [ref=e97]: <div className="sc-preview-overlay">
+              - generic [ref=e98]: <h3>Scroll Cinema</h3>
+              - generic [ref=e99]: <p>Scroll-driven video background</p>
+              - generic [ref=e100]: </div>
+              - generic [ref=e101]: "<button className=\"sc-open-btn\" onClick={() => setModalOpen(true)}>"
+              - generic [ref=e102]: "&#x2922; Full experience"
+              - generic [ref=e103]: </button>
+              - generic [ref=e104]: </div>
+              - generic [ref=e105]: "{modalOpen && ("
+              - generic [ref=e106]: <CinemaModal
+              - generic [ref=e107]: "scrollMultiplier={scrollMultiplier}"
+              - generic [ref=e108]: "onClose={() => setModalOpen(false)}"
+              - generic [ref=e109]: />
+              - generic [ref=e110]: ")}"
+              - generic [ref=e111]: </>
+              - generic [ref=e112]: )
+              - generic [ref=e113]: "}"
+              - generic [ref=e114]: "interface CinemaModalProps {"
+              - generic [ref=e115]: "scrollMultiplier: number"
+              - generic [ref=e116]: "onClose: () => void"
+              - generic [ref=e117]: "}"
+              - generic [ref=e118]: "function CinemaModal({ scrollMultiplier, onClose }: CinemaModalProps) {"
+              - generic [ref=e119]: const scrollRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e120]: const canvasRef = useRef<HTMLCanvasElement>(null)
+              - generic [ref=e121]: const progressRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e122]: const hintRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e123]: const dimRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e124]: const loaderRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e125]: const loaderFillRef = useRef<HTMLDivElement>(null)
+              - generic [ref=e126]: const loaderTextRef = useRef<HTMLParagraphElement>(null)
+              - generic [ref=e127]: const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+              - generic [ref=e128]: const bitmaps = useRef<(ImageBitmap | null)[]>(new Array(FRAME_COUNT).fill(null))
+              - generic [ref=e129]: const targetFrame = useRef(0)
+              - generic [ref=e130]: const currentFrame = useRef(0)
+              - generic [ref=e131]: const drawnFrame = useRef(-1)
+              - generic [ref=e132]: const activeRef = useRef(true)
+              - generic [ref=e133]: const scrollPct = useRef(0)
+              - generic [ref=e134]: const ready = useRef(false)
+              - generic [ref=e135]: "const onScroll = useCallback(() => {"
+              - generic [ref=e136]: const el = scrollRef.current
+              - generic [ref=e137]: if (!el) return
+              - generic [ref=e138]: const scrollable = el.scrollHeight - el.clientHeight
+              - generic [ref=e139]: if (scrollable <= 0) return
+              - generic [ref=e140]: const p = Math.max(0, Math.min(1, el.scrollTop / scrollable))
+              - generic [ref=e141]: scrollPct.current = p
+              - generic [ref=e142]: targetFrame.current = p * (FRAME_COUNT - 1)
+              - generic [ref=e143]: "}, [])"
+              - generic [ref=e144]: "const resizeCanvas = useCallback(() => {"
+              - generic [ref=e145]: const canvas = canvasRef.current
+              - generic [ref=e146]: if (!canvas) return
+              - generic [ref=e147]: const dpr = window.devicePixelRatio || 1
+              - generic [ref=e148]: const w = window.innerWidth
+              - generic [ref=e149]: const h = window.innerHeight
+              - generic [ref=e150]: canvas.width = w * dpr
+              - generic [ref=e151]: canvas.height = h * dpr
+              - generic [ref=e152]: "canvas.style.width = `${w}px`"
+              - generic [ref=e153]: "canvas.style.height = `${h}px`"
+              - generic [ref=e154]: drawnFrame.current = -1
+              - generic [ref=e155]: "}, [])"
+              - generic [ref=e156]: "useEffect(() => {"
+              - generic [ref=e157]: document.body.style.overflow = 'hidden'
+              - generic [ref=e158]: activeRef.current = true
+              - generic [ref=e159]: resizeCanvas()
+              - generic [ref=e160]: "async function loadBatch(start: number, loaded: { count: number }) {"
+              - generic [ref=e161]: const end = Math.min(start + BATCH_SIZE, FRAME_COUNT)
+              - generic [ref=e162]: await Promise.all(
+              - generic [ref=e163]: "Array.from({ length: end - start }, (_, j) => {"
+              - generic [ref=e164]: const i = start + j
+              - generic [ref=e165]: return fetch(frameUrl(i + 1))
+              - generic [ref=e166]: .then(r => r.blob())
+              - generic [ref=e167]: .then(blob => createImageBitmap(blob))
+              - generic [ref=e168]: ".then(bmp => {"
+              - generic [ref=e169]: bitmaps.current[i] = bmp
+              - generic [ref=e170]: loaded.count++
+              - generic [ref=e171]: const pct = Math.round((loaded.count / FRAME_COUNT) * 100)
+              - generic [ref=e172]: "if (loaderFillRef.current) loaderFillRef.current.style.width = `${pct}%`"
+              - generic [ref=e173]: "if (loaderTextRef.current) loaderTextRef.current.textContent = `${pct}%`"
+              - generic [ref=e174]: "})"
+              - generic [ref=e175]: ".catch(() => { loaded.count++ })"
+              - generic [ref=e176]: "})"
+              - generic [ref=e177]: )
+              - generic [ref=e178]: "}"
+              - generic [ref=e179]: "async function loadAll() {"
+              - generic [ref=e180]: "const loaded = { count: 0 }"
+              - generic [ref=e181]: for (let i = 0; i < FRAME_COUNT; i += BATCH_SIZE) await loadBatch(i, loaded)
+              - generic [ref=e182]: ready.current = true
+              - generic [ref=e183]: if (loaderRef.current) loaderRef.current.classList.add('sc-loader-hidden')
+              - generic [ref=e184]: "}"
+              - generic [ref=e185]: loadAll()
+              - generic [ref=e186]: "function tick() {"
+              - generic [ref=e187]: if (!activeRef.current) return
+              - generic [ref=e188]: const canvas = canvasRef.current
+              - generic [ref=e189]: "if (canvas && ready.current) {"
+              - generic [ref=e190]: const diff = targetFrame.current - currentFrame.current
+              - generic [ref=e191]: "if (Math.abs(diff) > 0.05) {"
+              - generic [ref=e192]: currentFrame.current += diff * LERP_FACTOR
+              - generic [ref=e193]: "} else {"
+              - generic [ref=e194]: currentFrame.current = targetFrame.current
+              - generic [ref=e195]: "}"
+              - generic [ref=e196]: const idx = Math.round(currentFrame.current)
+              - generic [ref=e197]: const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, idx))
+              - generic [ref=e198]: "if (drawnFrame.current !== clamped && bitmaps.current[clamped]) {"
+              - generic [ref=e199]: drawnFrame.current = clamped
+              - generic [ref=e200]: const ctx = canvas.getContext('2d')!
+              - generic [ref=e201]: const bmp = bitmaps.current[clamped]!
+              - generic [ref=e202]: const cw = canvas.width
+              - generic [ref=e203]: const ch = canvas.height
+              - generic [ref=e204]: const imgRatio = bmp.width / bmp.height
+              - generic [ref=e205]: const canvasRatio = cw / ch
+              - generic [ref=e206]: "let sw: number, sh: number, sx: number, sy: number"
+              - generic [ref=e207]: "if (imgRatio > canvasRatio) {"
+              - generic [ref=e208]: sh = bmp.height
+              - generic [ref=e209]: sw = sh * canvasRatio
+              - generic [ref=e210]: sx = (bmp.width - sw) / 2
+              - generic [ref=e211]: sy = 0
+              - generic [ref=e212]: "} else {"
+              - generic [ref=e213]: sw = bmp.width
+              - generic [ref=e214]: sh = sw / canvasRatio
+              - generic [ref=e215]: sx = 0
+              - generic [ref=e216]: sy = (bmp.height - sh) / 2
+              - generic [ref=e217]: "}"
+              - generic [ref=e218]: ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, cw, ch)
+              - generic [ref=e219]: "}"
+              - generic [ref=e220]: "}"
+              - generic [ref=e221]: "if (progressRef.current) {"
+              - generic [ref=e222]: "progressRef.current.style.width = `${scrollPct.current * 100}%`"
+              - generic [ref=e223]: "}"
+              - generic [ref=e224]: "if (hintRef.current && scrollPct.current > 0.01) {"
+              - generic [ref=e225]: hintRef.current.classList.add('hidden')
+              - generic [ref=e226]: "}"
+              - generic [ref=e227]: "if (dimRef.current) {"
+              - generic [ref=e228]: const dim = Math.min(0.35, scrollPct.current * 0.5)
+              - generic [ref=e229]: dimRef.current.style.setProperty('--dim', String(dim))
+              - generic [ref=e230]: "}"
+              - generic [ref=e231]: "for (let i = 0; i < SECTIONS.length; i++) {"
+              - generic [ref=e232]: const card = cardRefs.current[i]
+              - generic [ref=e233]: if (!card) continue
+              - generic [ref=e234]: const rect = card.getBoundingClientRect()
+              - generic [ref=e235]: const visible = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15
+              - generic [ref=e236]: card.classList.toggle('visible', visible)
+              - generic [ref=e237]: "}"
+              - generic [ref=e238]: requestAnimationFrame(tick)
+              - generic [ref=e239]: "}"
+              - generic [ref=e240]: requestAnimationFrame(tick)
+              - generic [ref=e241]: const scrollEl = scrollRef.current
+              - generic [ref=e242]: "scrollEl?.addEventListener('scroll', onScroll, { passive: true })"
+              - generic [ref=e243]: "const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }"
+              - generic [ref=e244]: window.addEventListener('keydown', onKey)
+              - generic [ref=e245]: window.addEventListener('resize', resizeCanvas)
+              - generic [ref=e246]: "return () => {"
+              - generic [ref=e247]: activeRef.current = false
+              - generic [ref=e248]: document.body.style.overflow = ''
+              - generic [ref=e249]: scrollEl?.removeEventListener('scroll', onScroll)
+              - generic [ref=e250]: window.removeEventListener('keydown', onKey)
+              - generic [ref=e251]: window.removeEventListener('resize', resizeCanvas)
+              - generic [ref=e252]: bitmaps.current.forEach(b => b?.close())
+              - generic [ref=e253]: "}"
+              - generic [ref=e254]: "}, [onScroll, onClose, resizeCanvas])"
+              - generic [ref=e255]: return (
+              - generic [ref=e256]: <div className="sc-modal">
+              - generic [ref=e257]: "<div className=\"sc-progress\" ref={progressRef} />"
+              - generic [ref=e258]: "<button className=\"sc-close\" onClick={onClose}>&#x2715;</button>"
+              - generic [ref=e259]: "<div className=\"sc-hint\" ref={hintRef}>"
+              - generic [ref=e260]: <span>Scroll to explore</span>
+              - generic [ref=e261]: <div className="sc-hint-arrow" />
+              - generic [ref=e262]: </div>
+              - generic [ref=e263]: "<div className=\"sc-loader\" ref={loaderRef}>"
+              - generic [ref=e264]: <div className="sc-loader-track">
+              - generic [ref=e265]: "<div className=\"sc-loader-fill\" ref={loaderFillRef} />"
+              - generic [ref=e266]: </div>
+              - generic [ref=e267]: "<p className=\"sc-loader-text\" ref={loaderTextRef}>0%</p>"
+              - generic [ref=e268]: </div>
+              - generic [ref=e269]: "<div ref={scrollRef} className=\"sc-modal-scroll\">"
+              - generic [ref=e270]: "<div style={{ height: `${scrollMultiplier * 100}vh`, position: 'relative' }}>"
+              - generic [ref=e271]: <div className="sc-video-wrap">
+              - generic [ref=e272]: "<canvas ref={canvasRef} className=\"sc-canvas\" />"
+              - generic [ref=e273]: "<div className=\"sc-video-dim\" ref={dimRef} />"
+              - generic [ref=e274]: </div>
+              - generic [ref=e275]: <div className="sc-content">
+              - generic [ref=e276]: "{SECTIONS.map((section, i) => ("
+              - generic [ref=e277]: "<div key={i} className=\"sc-section\">"
+              - generic [ref=e278]: "<div className=\"sc-card\" ref={el => { cardRefs.current[i] = el }}>"
+              - generic [ref=e279]: "<p className=\"sc-eyebrow\">{section.eyebrow}</p>"
+              - generic [ref=e280]: "<h2>{section.title}</h2>"
+              - generic [ref=e281]: "<p>{section.body}</p>"
+              - generic [ref=e282]: </div>
+              - generic [ref=e283]: </div>
+              - generic [ref=e284]: "))}"
+              - generic [ref=e285]: </div>
+              - generic [ref=e286]: </div>
+              - generic [ref=e287]: </div>
+              - generic [ref=e288]: </div>
+              - generic [ref=e289]: )
+              - generic [ref=e290]: "}"
+              - generic [ref=e291]: export default ScrollCinema
+            - button "⎘ Copy component" [ref=e293] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=e299] [cursor=pointer]:
+    - img [ref=e300]
+  - alert [ref=e303]

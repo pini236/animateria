@@ -1,0 +1,238 @@
+/* keyboard-explode: Scroll-driven product deconstruction animation */
+
+/* ============================================================ */
+/* Modal overlay                                               */
+/* ============================================================ */
+
+.ke-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
+  animation: ke-fade-in 0.25s ease;
+}
+
+@keyframes ke-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Close button */
+.ke-modal-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 1100;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.ke-modal-close:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Modal scrollable container — scroll listener attaches here */
+.ke-modal-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  /* Smooth scroll for better feel */
+  scroll-behavior: auto; /* intentionally not smooth — we need pixel-precise tracking */
+}
+
+/* ============================================================ */
+/* Progress bar */
+/* ============================================================ */
+
+/* Progress bar */
+.ke-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #667eea, #f093fb, #43e97b);
+  z-index: 200;
+  transition: width 0.05s linear;
+}
+
+/* Sticky viewport */
+.ke-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f4f0;
+}
+
+/* Canvas — pixel-perfect frame rendering */
+.ke-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Responsive: shrinks to viewport on mobile */
+  width: min(900px, 92vw);
+  height: auto;
+  aspect-ratio: 1400 / 763;
+  /* Soft radial mask — frames float into background, no hard edge */
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, black 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, black 50%, transparent 100%);
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .ke-sticky {
+    height: 100svh;
+  }
+
+  .ke-canvas {
+    width: 100vw;
+  }
+
+  .ke-phase {
+    bottom: 100px;
+  }
+
+  .ke-title {
+    font-size: 20px !important;
+  }
+
+  .ke-modal-close {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+/* Loading overlay */
+.ke-loader {
+  position: absolute;
+  inset: 0;
+  background: #f5f4f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 10;
+  transition: opacity 0.5s ease;
+}
+.ke-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.ke-loader-track {
+  width: 180px;
+  height: 2px;
+  background: #ddd;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ke-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #f093fb);
+  border-radius: 2px;
+  transition: width 0.1s ease;
+}
+.ke-loader-text {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: -apple-system, sans-serif;
+}
+
+/* Phase overlay cards */
+.ke-phases {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ke-phase {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.ke-phase.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ke-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #667eea;
+  margin: 0 0 6px;
+  font-family: -apple-system, sans-serif;
+}
+.ke-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 6px;
+  font-family: -apple-system, sans-serif;
+  letter-spacing: -0.5px;
+}
+.ke-sub {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+  font-family: -apple-system, sans-serif;
+}
+
+/* Scroll hint arrow — fades out once user starts scrolling */
+.ke-scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.ke-scroll-hint.hidden {
+  opacity: 0;
+}
+.ke-scroll-hint span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #bbb;
+  font-family: -apple-system, sans-serif;
+}
+.ke-arrow {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, #bbb, transparent);
+  animation: ke-bounce 1.5s ease-in-out infinite;
+}
+@keyframes ke-bounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.6); }
+}

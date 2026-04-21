@@ -1,0 +1,20 @@
+[     156ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[     192ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  104994ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  105008ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  234727ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  234774ms] InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image source is detached
+    at drawCover (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1209:21)
+    at tick (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1235:29)
+[  234770ms] [LOG] [Fast Refresh] done in 26ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  243563ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  243611ms] InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image source is detached
+    at drawCover (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1209:21)
+    at tick (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js:1235:29)
+[  243611ms] InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image source is detached
+    at drawCover (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js?id=%255Bproject%255D%252Fcomponents%252Fscroll-cinema%252Findex.tsx+%255Bapp-client%255D+%2528ecmascript%2529:217:21)
+    at tick (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js?id=%255Bproject%255D%252Fcomponents%252Fscroll-cinema%252Findex.tsx+%255Bapp-client%255D+%2528ecmascript%2529:233:25)
+[  243610ms] [LOG] [Fast Refresh] done in 22ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_115brz8._.js:2431
+[  243616ms] InvalidStateError: Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The image source is detached
+    at drawCover (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js?id=%255Bproject%255D%252Fcomponents%252Fscroll-cinema%252Findex.tsx+%255Bapp-client%255D+%2528ecmascript%2529:217:21)
+    at tick (http://localhost:3000/_next/static/chunks/_0vn8dyj._.js?id=%255Bproject%255D%252Fcomponents%252Fscroll-cinema%252Findex.tsx+%255Bapp-client%255D+%2528ecmascript%2529:243:29)

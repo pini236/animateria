@@ -1,8 +1,5 @@
-// animateria/app/layout.tsx
 import type { Metadata } from 'next'
 import './globals.css'
-import { Sidebar } from '@/ui/Sidebar'
-import { loadRegistry } from '@/lib/registry'
 
 export const metadata: Metadata = {
   title: 'Animateria',
@@ -10,18 +7,9 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const registry = loadRegistry()
-
   return (
-    <html lang="en">
-      <body>
-        <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
-          <Sidebar registry={registry} />
-          <main style={{ flex: 1, overflow: 'hidden' }}>
-            {children}
-          </main>
-        </div>
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   )
 }
